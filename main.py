@@ -9,36 +9,36 @@ tasks = [
     {"id": 3, "title": "Test in Swagger UI", "done": False}
 ]
 
-@app.get("/", summary="API Bilgisi")
+@app.get("/", summary="API Info")
 def read_root():
-    """API adı, sürümü ve ana uç noktaları döner."""
+    """Returns API name, version, and available endpoints."""
     return {
         "name": "Task API",
         "version": "1.0",
         "endpoints": ["/tasks"]
     }
 
-@app.get("/health", summary="Sağlık Kontrolü")
+@app.get("/health", summary="Health Check")
 def health_check():
-    """Sunucunun ayakta olup olmadığını kontrol eder."""
+    """Checks if the server is up and running."""
     return {"status": "ok"}
 
-@app.get("/tasks", summary="Tüm Görevleri Listele")
+@app.get("/tasks", summary="List All Tasks")
 def get_tasks():
-    """Bellekteki tüm görevlerin listesini döner."""
+    """Returns all tasks stored in memory."""
     return tasks
 
-@app.get("/tasks/{task_id}", summary="Tek Bir Görevi Getir")
+@app.get("/tasks/{task_id}", summary="Get Single Task")
 def get_task(task_id: int):
-    """Belirtilen ID'ye sahip görevi getirir, yoksa 404 döner."""
+    """Returns a single task by ID, or 404 if not found."""
     for task in tasks:
         if task["id"] == task_id:
             return task
     return JSONResponse(status_code=404, content={"error": f"Task {task_id} not found"})
 
-@app.post("/tasks", summary="Yeni Görev Oluştur")
+@app.post("/tasks", summary="Create a New Task")
 def create_task(payload: dict = Body(default={})):
-    """Yeni bir görev oluşturur ve 201 durum koduyla döner."""
+    """Creates a new task and returns it with status 201."""
     title = payload.get("title")
     if not isinstance(title, str) or not title.strip():
         return JSONResponse(status_code=400, content={"error": "Title is required and cannot be empty"})
@@ -48,9 +48,9 @@ def create_task(payload: dict = Body(default={})):
     tasks.append(new_task)
     return JSONResponse(status_code=201, content=new_task)
 
-@app.put("/tasks/{task_id}", summary="Görevi Güncelle")
+@app.put("/tasks/{task_id}", summary="Update a Task")
 def update_task(task_id: int, payload: dict = Body(default={})):
-    """Var olan bir görevin başlığını veya tamamlanma durumunu günceller."""
+    """Updates an existing task's title and/or completion status."""
     task = next((t for t in tasks if t["id"] == task_id), None)
     if not task:
         return JSONResponse(status_code=404, content={"error": f"Task {task_id} not found"})
@@ -70,9 +70,9 @@ def update_task(task_id: int, payload: dict = Body(default={})):
 
     return task
 
-@app.delete("/tasks/{task_id}", summary="Görevi Sil")
+@app.delete("/tasks/{task_id}", summary="Delete a Task")
 def delete_task(task_id: int):
-    """Belirtilen ID'ye sahip görevi listeden siler ve 204 döner."""
+    """Deletes a task by ID and returns status 204."""
     for i, task in enumerate(tasks):
         if task["id"] == task_id:
             tasks.pop(i)

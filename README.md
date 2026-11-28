@@ -1,31 +1,31 @@
 # Task API (CRUD)
 
-FastAPI ile geliştirilmiş, bellek içi (in-memory) çalışan basit bir Yapılacaklar Listesi (To-Do) REST API projesi.
+A lightweight, in-memory To-Do List REST API built with Python and FastAPI.
 
-## Kurulum ve Çalıştırma
+## Setup & Run
 
-Projeyi kendi bilgisayarınızda çalıştırmak için:
+To install dependencies and run the server locally:
 
 ```bash
 pip install fastapi uvicorn
 uvicorn main:app --reload
 ```
 
-Sunucu çalıştıktan sonra tarayıcıdan `http://localhost:8000/docs` adresine giderek Swagger UI üzerinden tüm endpoint'leri test edebilirsiniz.
+Once the server is running, open `http://localhost:8000/docs` in your browser to explore and test all endpoints via Swagger UI.
 
-## API Endpoint Tablosu
+## API Endpoints
 
-| HTTP Metodu | Yol (Path) | Açıklama | Başarılı Durum Kodu |
+| HTTP Method | Path | Description | Status Codes |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/` | API adı, sürümü ve ana rotaları döner | `200 OK` |
-| `GET` | `/health` | Sunucu sağlık kontrolü yapar | `200 OK` |
-| `GET` | `/tasks` | Tüm görevleri listeler | `200 OK` |
-| `GET` | `/tasks/{task_id}` | Belirtilen ID'ye sahip görevi döner | `200 OK` (`404` yoksa) |
-| `POST` | `/tasks` | Yeni bir görev oluşturur | `201 Created` (`400` hatalıysa) |
-| `PUT` | `/tasks/{task_id}` | Var olan bir görevi günceller | `200 OK` (`400` / `404`) |
-| `DELETE` | `/tasks/{task_id}` | Belirtilen görevi siler | `204 No Content` (`404` yoksa) |
+| `GET` | `/` | Returns API metadata and root endpoints | `200 OK` |
+| `GET` | `/health` | Server health check endpoint | `200 OK` |
+| `GET` | `/tasks` | Lists all tasks in memory | `200 OK` |
+| `GET` | `/tasks/{task_id}` | Retrieves a single task by ID | `200 OK`, `404 Not Found` |
+| `POST` | `/tasks` | Creates a new task | `201 Created`, `400 Bad Request` |
+| `PUT` | `/tasks/{task_id}` | Updates an existing task's title or status | `200 OK`, `400 Bad Request`, `404 Not Found` |
+| `DELETE` | `/tasks/{task_id}` | Removes a task by ID | `204 No Content`, `404 Not Found` |
 
-## Örnek `curl -i` Çıktısı
+## Example `curl -i` Output
 
 ```bash
 $ curl -i -X POST http://localhost:8000/tasks -H "Content-Type: application/json" -d '{"title":"Buy milk"}'
@@ -36,6 +36,6 @@ content-type: application/json
 {"id":4,"title":"Buy milk","done":false}
 ```
 
-## Swagger UI Ekran Görüntüsü
+## Swagger UI Screenshot
 
 ![Swagger UI](swagger.png)
